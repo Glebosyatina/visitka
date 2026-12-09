@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пивушев Глеб — Java Backend Developer</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg-primary: #0f1419;
+    --bg-secondary: #1a2028;
+    --bg-card: #232b36;
+    --accent: #ff6b35;
+    --accent-hover: #ff8555;
+    --text-primary: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --border: #2d3642;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(15, 20, 25, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 1rem 2rem;
+  }
+
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .nav-links button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    font-weight: 500;
+  }
+
+  .nav-links button:hover {
+    color: var(--text-primary);
+    background: var(--bg-card);
+  }
+
+  .nav-links button.active {
+    color: var(--accent);
+    background: rgba(255, 107, 53, 0.1);
+  }
+
+  /* Main content */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Home page */
+  .hero {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+
+  .hero-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #ff9966);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 2rem;
+    box-shadow: 0 10px 40px rgba(255, 107, 53, 0.3);
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--text-primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .subtitle {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .hero-info {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    color: var(--text-secondary);
+  }
+
+  .hero-info span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    padding: 1.8rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    color: var(--text-secondary);
+    margin-top: 0.3rem;
+  }
+
+  .skills {
+    margin-top: 3rem;
+  }
+
+  .skills h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+
+  .skill-tag {
+    background: var(--bg-card);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 0.8rem;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .project-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--accent);
+  }
+
+  .project-card p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-badge {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--accent);
+    padding: 0.25rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+  }
+
+  /* Experience */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease;
+  }
+
+  .timeline-item:hover {
+    border-color: var(--accent);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.55rem;
+    top: 1.8rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-company {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .timeline-date {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    background: var(--bg-secondary);
+    padding: 0.2rem 0.7rem;
+    border-radius: 12px;
+  }
+
+  .timeline-position {
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+  }
+
+  .timeline-tasks {
+    list-style: none;
+    color: var(--text-secondary);
+  }
+
+  .timeline-tasks li {
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-tasks li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-card {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .about-card h3 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .about-card ul {
+    list-style: none;
+  }
+
+  .about-card li {
+    padding: 0.4rem 0;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-card li:last-child {
+    border-bottom: none;
+  }
+
+  .about-card li strong {
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .contacts {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    padding: 2rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .contacts h3 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    background: var(--bg-primary);
+    padding: 0.8rem 1.3rem;
+    border-radius: 10px;
+    color: var(--text-primary);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    color: var(--accent);
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .section-title { font-size: 1.6rem; }
+    main { padding: 2rem 1rem; }
+    nav { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo">Gleb Pivushev</div>
+    <ul class="nav-links">
+      <li><button class="nav-btn active" data-page="home">Главная</button></li>
+      <li><button class="nav-btn" data-page="projects">Проекты</button></li>
+      <li><button class="nav-btn" data-page="experience">Опыт</button></li>
+      <li><button class="nav-btn" data-page="about">О себе</button></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-avatar">ГП</div>
+      <h1>Пивушев Глеб</h1>
+      <p class="subtitle">Java Backend Developer</p>
+      <div class="hero-info">
+        <span>📍 Череповец</span>
+        <span>🎂 21 год</span>
+        <span>💼 Open to work</span>
+        <span>🌍 Remote</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">года в IT</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">6</div>
+          <div class="stat-label">мес. стажировки в HH</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">75%</div>
+          <div class="stat-label">unit-test покрытие</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1/4</div>
+          <div class="stat-label">ICPC финалист</div>
+        </div>
+      </div>
+
+      <div class="skills">
+        <h2>Технологии</h2>
+        <div class="skills-grid">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">Hibernate</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Apache Kafka</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">JUnit / Mockito</span>
+          <span class="skill-tag">Maven</span>
+          <span class="skill-tag">Liquibase</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Nginx</span>
+          <span class="skill-tag">Ansible</span>
+          <span class="skill-tag">ООП</span>
+          <span class="skill-tag">Алгоритмы и структуры данных</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="page">
+    <h2 class="section-title">Проекты</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Сервис совместных мероприятий</h3>
+        <p>Разработка REST API для сервиса организации совместных событий и мероприятий в рамках стажировки в HeadHunter. Проектирование контрактов API, настройка CI/CD, покрытие unit-тестами.</p>
+        <div class="project-tech">
+          <span class="tech-badge">Spring Boot</span>
+          <span class="tech-badge">OpenAPI</span>
+          <span class="tech-badge">JUnit</span>
+          <span class="tech-badge">GitHub Actions</span>
+          <span class="tech-badge">Docker</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Отказоустойчивый PostgreSQL-кластер</h3>
+        <p>Организация хранения данных с использованием отказоустойчивого кластера PostgreSQL на Patroni с etcd и HAProxy. Настройка мониторинга через Zabbix.</p>
+        <div class="project-tech">
+          <span class="tech-badge">PostgreSQL</span>
+          <span class="tech-badge">Patroni</span>
+          <span class="tech-badge">etcd</span>
+          <span class="tech-badge">HAProxy</span>
+          <span class="tech-badge">Zabbix</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Инфраструктура в Yandex Cloud</h3>
+        <p>Развёртывание виртуальных машин с помощью Terraform и Ansible в Yandex Cloud. Автоматизация создания резервных копий через bash/powershell скрипты.</p>
+        <div class="project-tech">
+          <span class="tech-badge">Terraform</span>
+          <span class="tech-badge">Ansible</span>
+          <span class="tech-badge">Yandex Cloud</span>
+          <span class="tech-badge">Bash</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Документация на MediaWiki</h3>
+        <p>Организация сервиса ведения внутренней документации на базе MediaWiki с доступом через балансировщик Nginx. Настройка файлового сервера Samba, прокси и DNS.</p>
+        <div class="project-tech">
+          <span class="tech-badge">MediaWiki</span>
+          <span class="tech-badge">Nginx</span>
+          <span class="tech-badge">Samba</span>
+          <span class="tech-badge">BIND</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Администрирование серверов Magnit Tech</h3>
+        <p>Заливка и настройка серверов под Debian, Ubuntu, CentOS. Настройка Nginx, HAProxy, Keepalived. Работа с SSL/TLS сертификатами, автоматизация задач через Ansible.</p>
+        <div class="project-tech">
+          <span class="tech-badge">Debian</span>
+          <span class="tech-badge">Ubuntu</span>
+          <span class="tech-badge">CentOS</span>
+          <span class="tech-badge">Nginx</span>
+          <span class="tech-badge">Keepalived</span>
+          <span class="tech-badge">SSL/TLS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Пет-проекты на Spring Boot</h3>
+        <p>Собственные pet-проекты для отработки навыков backend-разработки: REST API, работа с БД, контейнеризация, интеграционное тестирование.</p>
+        <div class="project-tech">
+          <span class="tech-badge">Spring Boot</span>
+          <span class="tech-badge">PostgreSQL</span>
+          <span class="tech-badge">Docker</span>
+          <span class="tech-badge">Hibernate</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="page">
+    <h2 class="section-title">Опыт работы</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">Magnit Tech</div>
+          <div class="timeline-date">Февраль 2025 — настоящее время</div>
+        </div>
+        <div class="timeline-position">Системный администратор Linux</div>
+        <ul class="timeline-tasks">
+          <li>Заливка и настройка серверов под Debian, Ubuntu, CentOS</li>
+          <li>Отладка проблем на серверах Linux</li>
+          <li>Настройка Nginx, HAProxy, Keepalived</li>
+          <li>Работа с SSL/TLS сертификатами</li>
+          <li>Автоматизация задач при помощи Ansible</li>
+          <li>Установка, настройка и регулярное обновление ОС на серверах</li>
+          <li>Реагирование на инциденты и их оперативное решение</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">HeadHunter</div>
+          <div class="timeline-date">Февраль 2026 — Июль 2026</div>
+        </div>
+        <div class="timeline-position">Программист-стажёр (Школа разработки HH, Java)</div>
+        <ul class="timeline-tasks">
+          <li>Разрабатывал REST API на Spring Boot для сервиса организации совместных событий и мероприятий</li>
+          <li>Проектировал контракты API (OpenAPI / Swagger)</li>
+          <li>Писал unit-тесты на JUnit/Mockito, поднял покрытие с 60% до 75%</li>
+          <li>Настроил CI/CD в GitHub Actions: checkstyle, сборка, тесты, Docker-образ, деплой на стенд</li>
+          <li>Участвовал в code review, исправлял баги</li>
+          <li>Работал по Kanban, участвовал в обсуждении архитектуры</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">Яндекс Практикум</div>
+          <div class="timeline-date">Июль 2024 — Декабрь 2024</div>
+        </div>
+        <div class="timeline-position">Студент курса «Системный администратор»</div>
+        <ul class="timeline-tasks">
+          <li>Настраивал файловый сервер на Samba, прокси Nginx, DNS-сервер на BIND</li>
+          <li>Писал bash и powershell скрипты для автоматизации (резервные копии)</li>
+          <li>Разворачивал ВМ через Terraform и Ansible в Yandex Cloud</li>
+          <li>Организовал сервис документации на MediaWiki с балансировщиком Nginx</li>
+          <li>Организовал отказоустойчивый кластер PostgreSQL на Patroni (etcd, HAProxy) с мониторингом Zabbix</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h2 class="section-title" style="margin-top: 3rem;">Образование</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">Череповецкий государственный университет</div>
+          <div class="timeline-date">до 2027</div>
+        </div>
+        <div class="timeline-position">ИИТ, Программная инженерия (неоконченное высшее)</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">Школа разработки HeadHunter</div>
+          <div class="timeline-date">2026</div>
+        </div>
+        <div class="timeline-position">Курс Java-разработки</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-company">Яндекс Практикум</div>
+          <div class="timeline-date">2024</div>
+        </div>
+        <div class="timeline-position">Курс «Системный администратор Linux»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page">
+    <h2 class="section-title">О себе</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.05rem;">
+      Java-разработчик с опытом в IT 2+ года. 6 месяцев коммерческой стажировки в HeadHunter:
+      разработка REST API на Spring Boot, покрытие unit-тестами, настройка CI/CD, участие в code review.
+      Есть пет-проекты на связке Spring Boot + PostgreSQL + Docker. Параллельно работаю системным
+      администратором Linux, что даёт глубокое понимание инфраструктуры и DevOps-практик.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>🎯 Достижения</h3>
+        <ul>
+          <li>Участие в 1/4 финала ICPC</li>
+          <li>Поднятие покрытия тестами с 60% до 75% на стажировке в HH</li>
+          <li>Успешное окончание Школы разработки HeadHunter (Java)</li>
+          <li>Опыт работы с production-инфраструктурой в Magnit Tech</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>🚀 Цели</h3>
+        <ul>
+          <li>Позиция Junior+ Java Backend Developer</li>
+          <li>Рост до Middle-разработчика</li>
+          <li>Углубление в микросервисную архитектуру</li>
+          <li>Развитие навыков в высоконагруженных системах</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>💼 Формат работы</h3>
+        <ul>
+          <li>Полная / частичная занятость</li>
+          <li>Проектная работа</li>
+          <li>Удалённый формат</li>
+          <li>Готов к редким командировкам</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>🌐 Языки</h3>
+        <ul>
+          <li><strong>Русский</strong>Родной</li>
+          <li><strong>Английский</strong>B1 — Средний</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>📄 Документы</h3>
+        <ul>
+          <li><strong>Гражданство</strong>Россия</li>
+          <li><strong>Разрешение на работу</strong>Россия</li>
+          <li><strong>Права</strong>Категория B</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>⚡ Интересы</h3>
+        <ul>
+          <li>Алгоритмы и структуры данных</li>
+          <li>Спортивное программирование (ICPC)</li>
+          <li>DevOps и автоматизация</li>
+          <li>Чистый код и best practices</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contacts">
+      <h3>📬 Связаться со мной</h3>
+      <div class="contact-links">
+        <a href="mailto:gpivusev@gmail.com" class="contact-link">✉️ gpivusev@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Пивушев Глеб Сергеевич • Java Backend Developer</p>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.nav-btn');
+  const pages = document.querySelectorAll('.page');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById(target).classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Плавное появление карточек при загрузке
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.stat-card, .project-card, .timeline-item, .about-card').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 80 * i);
+    });
+  });
+</script>
+
+</body>
+</html>
